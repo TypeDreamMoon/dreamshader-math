@@ -1,0 +1,15 @@
+{
+  "name": "@typedreammoon/dreamshader-math",
+  "version": "1.0.0",
+  "displayName": "DreamShader Math",
+  "description": "Reusable scalar, vector and remapping helpers for DreamShaderLang.",
+  "author": "TypeDreamMoon",
+  "repository": "https://github.com/TypeDreamMoon/dreamshader-math",
+  "license": "MIT",
+  "dreamshader": {
+    "language": "DreamShaderLang",
+    "version": ">=1.0.0",
+    "entry": "Library/Math.dsh"
+  },
+  "keywords": ["math", "remap", "rotate", "hash"]
+}

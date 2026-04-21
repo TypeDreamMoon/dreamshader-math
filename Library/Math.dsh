@@ -1,0 +1,38 @@
+Namespace(Name="Math")
+{
+    Function Saturate01(in float value, out float result) {
+        result = saturate(value);
+    }
+
+    Function Remap(in float value, in float inMin, in float inMax, in float outMin, in float outMax, out float result) {
+        float denom = max(abs(inMax - inMin), 1e-5);
+        result = outMin + (value - inMin) * (outMax - outMin) / denom;
+    }
+
+    Function SafeNormalize2(in vec2 value, out vec2 result) {
+        result = value / max(length(value), 1e-5);
+    }
+
+    Function SafeNormalize3(in vec3 value, out vec3 result) {
+        result = value / max(length(value), 1e-5);
+    }
+
+    Function Rotate2D(in vec2 value, in float angle, out vec2 result) {
+        float s = sin(angle);
+        float c = cos(angle);
+        result = float2(c * value.x - s * value.y, s * value.x + c * value.y);
+    }
+
+    Function PingPong(in float value, in float lengthValue, out float result) {
+        float l = max(lengthValue, 1e-5);
+        result = l - abs(fmod(value, l * 2.0) - l);
+    }
+
+    Function Hash11(in float value, out float result) {
+        result = frac(sin(value * 127.1) * 43758.5453123);
+    }
+
+    Function Hash21(in vec2 value, out float result) {
+        result = frac(sin(dot(value, float2(127.1, 311.7))) * 43758.5453123);
+    }
+}
